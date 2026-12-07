@@ -1,0 +1,23 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard Admin - NusaMart{% endblock %}
+
+{% block content %}
+<h1>Dashboard Admin</h1>
+    <p>Selamat datang, {{ session.username }}!</p>
+
+    <h2>Statistik Aplikasi</h2>
+    <div class="stats-grid">
+        <article class="stat-card">
+            <span>Total produk</span>
+            <strong>{{ total_products }}</strong>
+        </article>
+        <article class="stat-card">
+            <span>Total pengguna</span>
+            <strong>{{ total_users }}</strong>
+        </article>
+    </div>
+
+    <p><a class="button-link" href="{{ url_for('admin_products') }}">Kelola Produk</a></p>
+{% endblock %}

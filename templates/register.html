@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Registrasi - NusaMart{% endblock %}
+
+{% block content %}
+<section class="form-card">
+    <h1>Buat Akun</h1>
+    <form method="POST">
+        <label for="username">Username</label>
+        <input id="username" type="text" name="username" required>
+        <label for="email">Email</label>
+        <input id="email" type="email" name="email" required>
+        <label for="password">Password</label>
+        <input id="password" type="password" name="password" minlength="8" required>
+        <label for="shipping_address">Alamat Pengiriman</label>
+        <textarea id="shipping_address" name="shipping_address" rows="3" required></textarea>
+        <button type="submit">Daftar</button>
+    </form>
+    <p>Sudah punya akun? <a href="{{ url_for('login') }}">Login</a></p>
+</section>
+{% endblock %}

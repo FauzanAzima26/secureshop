@@ -1,0 +1,50 @@
+
+{% extends "base.html" %}
+
+{% block title %}Pencarian Produk - NusaMart{% endblock %}
+
+{% block content %}
+<h2>Pencarian Produk</h2>
+
+<form class="search-form" method="GET" action="{{ url_for('search_products') }}">
+    <input
+        type="text"
+        name="q"
+        placeholder="Cari nama produk..."
+        value="{{ keyword }}"
+    >
+    <button type="submit">Cari</button>
+</form>
+
+<h3>Hasil Pencarian: "{{ keyword }}"</h3>
+
+{% if products %}
+    <div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Nama Produk</th>
+                <th>Deskripsi</th>
+                <th>Harga</th>
+                <th>Stok</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for product in products %}
+            <tr>
+                <td>{{ product.name }}</td>
+                <td>{{ product.description }}</td>
+                <td>Rp {{ "{:,.0f}".format(product.price) }}</td>
+                <td>{{ product.stock }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    </div>
+{% else %}
+    <p>Produk tidak ditemukan.</p>
+{% endif %}
+
+<a href="{{ url_for('index') }}">Kembali ke Beranda</a>
+{% endblock %}

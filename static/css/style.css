@@ -1,0 +1,299 @@
+:root {
+    color-scheme: light;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #243047;
+    background: #f4f6fa;
+    font-synthesis: none;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    background: #173b70;
+    color: #fff;
+}
+
+.header-inner {
+    width: min(100% - 32px, 1080px);
+    min-height: 68px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.brand {
+    color: #fff;
+    font-size: 1.35rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+nav a {
+    color: #e7efff;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+main {
+    width: min(100% - 32px, 1080px);
+    margin: 36px auto;
+    flex: 1;
+}
+
+h1, h2, h3 {
+    color: #1d2c44;
+}
+
+.hero {
+    padding: 28px;
+    border-radius: 12px;
+    background: #e6efff;
+}
+
+.hero h1 {
+    margin: 0 0 8px;
+}
+
+.hero p {
+    margin: 0;
+    color: #52627a;
+}
+
+.product-grid, .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.product-card, .stat-card, .page-card, .form-card {
+    padding: 20px;
+    border: 1px solid #e1e6ef;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgb(34 52 78 / 5%);
+}
+
+.product-card h3 {
+    margin-top: 0;
+}
+
+.product-card p {
+    color: #5c687b;
+}
+
+.price {
+    color: #176b48 !important;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.stock {
+    margin-bottom: 0;
+    font-size: .9rem;
+}
+
+.form-card {
+    width: min(100%, 480px);
+    margin: 0 auto;
+}
+
+.form-card h1 {
+    margin-top: 0;
+}
+
+form:not(.search-form) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+label {
+    font-weight: 600;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd4e1;
+    border-radius: 6px;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+}
+
+input:focus, textarea:focus {
+    outline: 2px solid #9dbcf2;
+    border-color: #376bb7;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+button, .button-link {
+    display: inline-block;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 6px;
+    background: #245da6;
+    color: #fff;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button:hover, .button-link:hover {
+    background: #17477f;
+}
+
+.search-form {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0 32px;
+}
+
+.search-form input {
+    max-width: 520px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+    border: 1px solid #e1e6ef;
+    border-radius: 8px;
+    background: #fff;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #e6eaf0;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    background: #edf2f9;
+    color: #34445d;
+}
+
+tr:last-child td {
+    border-bottom: 0;
+}
+
+td form {
+    display: inline-flex !important;
+    margin-left: 6px;
+}
+
+.page-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+}
+
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    color: #647087;
+}
+
+.stat-card strong {
+    color: #173b70;
+    font-size: 2rem;
+}
+
+.badge {
+    padding: 4px 9px;
+    border-radius: 20px;
+    background: #e6efff;
+    color: #245da6;
+}
+
+.flash {
+    padding: 12px 16px;
+    border-radius: 6px;
+    background: #e6efff;
+    color: #234b80;
+}
+
+.flash.success {
+    background: #e5f5ec;
+    color: #176b48;
+}
+
+.flash.danger, .flash.warning {
+    background: #fff0e8;
+    color: #93431e;
+}
+
+.empty-state {
+    padding: 20px;
+    border-radius: 8px;
+    background: #fff;
+    color: #647087;
+}
+
+footer {
+    padding: 16px;
+    background: #e9edf4;
+    color: #647087;
+    text-align: center;
+}
+
+footer p {
+    margin: 0;
+}
+
+@media (max-width: 600px) {
+    .header-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 14px 0;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    main {
+        margin: 24px auto;
+    }
+
+    .search-form {
+        align-items: stretch;
+    }
+
+    .search-form button {
+        flex-shrink: 0;
+    }
+}

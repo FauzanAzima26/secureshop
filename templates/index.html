@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Beranda - NusaMart{% endblock %}
+
+{% block content %}
+    <section class="hero">
+        <h1>Selamat Datang di NusaMart</h1>
+        <p>Temukan produk pilihan dengan mudah.</p>
+    </section>
+
+    <form class="search-form" method="GET" action="{{ url_for('search_products') }}">
+        <input type="text" name="q" placeholder="Cari produk..." required>
+        <button type="submit">Cari</button>
+    </form>
+
+    <h2>Daftar Produk</h2>
+
+    {% if products %}
+    <div class="product-grid">
+        {% for product in products %}
+        <article class="product-card">
+            <h3>{{ product['name'] }}</h3>
+            <p>{{ product['description'] or 'Tidak ada deskripsi.' }}</p>
+            <p class="price">Rp {{ "{:,.0f}".format(product['price']) }}</p>
+            <p class="stock">Stok: {{ product['stock'] }}</p>
+        </article>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="empty-state">Belum ada produk tersedia.</p>
+    {% endif %}
+{% endblock %}
