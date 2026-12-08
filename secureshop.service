@@ -1,0 +1,15 @@
+
+[Unit]
+Description=SecureShop Flask Application
+After=network.target
+
+[Service]
+User=appsvc
+Group=nogroup
+WorkingDirectory=/opt/secureshop
+ExecStart=/opt/secureshop/venv/bin/python /opt/secureshop/app.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
